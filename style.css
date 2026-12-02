@@ -623,22 +623,33 @@ span {
 
 }
 
+
 .contact form .input-box .input-field input,
 .contact form .textareaaa textarea {
     width: 100%;
     height: 100%;
     padding: 1.5rem;
     font-size: 1.6rem;
-    color: var(-- text-color);
+    color: var(--text-color);
+    caret-color: var(--main-color);
     background: transparent;
     border-radius: .6rem;
     border: .2rem solid var(--main-color);
 }
 
-.contact form .input-box .input-field input::placeholder,
-.contact form .textareaaa textarea::placeholder {
-    color: var(--text-color);
+/* Placeholder color */
+.contact form input::placeholder,
+.contact form textarea::placeholder {
+    color: #b8c7d1;
+    opacity: 1;
 }
+
+/* Text while typing */
+.contact form input,
+.contact form textarea {
+    color: #ffffff;
+}
+
 
 .contact form .focus {
     position: absolute;
@@ -994,6 +1005,65 @@ section:nth-child(odd) .animate.scroll,
 
 
 
+#formMessage {
+    font-size: 1.6rem;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+#submitBtn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Toast Notification */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #112e42;
+    color: #ffffff;
+    padding: 18px 25px;
+    border-radius: 10px;
+    border-left: 5px solid #00abf0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: .4s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast i {
+    color: #00abf0;
+    font-size: 25px;
+}
+
+.toast.error {
+    border-left-color: #ff4d4d;
+}
+
+.toast.error i {
+    color: #ff4d4d;
+}
 
 
 
